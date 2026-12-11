@@ -4,10 +4,10 @@
 
 call plug#begin('~/.local/share/nvim/plugged')
   " Support for base16 color themes
-  Plug 'chriskempson/base16-vim'
+  Plug 'tinted-theming/tinted-vim'
 
   " A nice file system explorer
-  Plug 'scrooloose/nerdtree'
+  Plug 'preservim/nerdtree'
 
   " Fuzzy search
   Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
@@ -34,12 +34,15 @@ call plug#end()
 " Plugin configuration "
 """"""""""""""""""""""""
 
-" PLUGIN: Base16 Vim
+" PLUGIN: Tinted Vim
 
-" Load the current base16-vim color scheme.
+" Use tmux's background so inactive panes keep their lighter background.
+let g:tinted_background_transparent = 1
+
+" Load the color scheme selected by the shell.
 if exists('$BASE16_THEME')
       \ && (!exists('g:colors_name') || g:colors_name != 'base16-$BASE16_THEME')
-    let base16colorspace=256
+    let g:tinted_colorspace = 256
     colorscheme base16-$BASE16_THEME
 endif
 
