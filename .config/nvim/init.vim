@@ -7,7 +7,7 @@ call plug#begin('~/.local/share/nvim/plugged')
   Plug 'chriskempson/base16-vim'
 
   " A nice file system explorer
-  Plug 'scrooloose/nerdtree'
+  Plug 'preservim/nerdtree'
 
   " Fuzzy search
   Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
