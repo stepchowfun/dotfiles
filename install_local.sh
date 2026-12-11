@@ -90,12 +90,6 @@ if uname -a | grep -qi 'Debian\|Ubuntu'; then
   echo 'Installing vim plugins...'
   nvim -c PlugInstall -c PlugUpdate -c qa
 
-  echo 'Patching the vim color scheme to not set the background color...'
-  echo 'This allows vim to use the background set by tmux, which is configured'
-  echo 'to use a lighter background for panes that are not in focus.'
-  sed -E -i.bak 's/[ \t]*let[ \t]+s:cterm00[ \t]*=.*$/let s:cterm00 = "none"/' \
-    "$HOME/.local/share/nvim/plugged/base16-vim/colors/base16-circus.vim"
-
   echo 'Setting base16-shell color scheme...'
   zsh -ic base16_circus
 
@@ -181,12 +175,6 @@ if uname -a | grep -qi 'Darwin'; then
 
   echo 'Installing vim plugins...'
   nvim -c PlugInstall -c PlugUpdate -c qa
-
-  echo 'Patching the vim color scheme to not set the background color...'
-  echo 'This allows vim to use the background set by tmux, which is configured'
-  echo 'to use a lighter background for panes that are not in focus.'
-  sed -E -i.bak 's/[ \t]*let[ \t]+s:cterm00[ \t]*=.*$/let s:cterm00 = "none"/' \
-    "$HOME/.local/share/nvim/plugged/base16-vim/colors/base16-circus.vim"
 
   echo 'Setting base16-shell color scheme...'
   zsh -ic base16_circus
