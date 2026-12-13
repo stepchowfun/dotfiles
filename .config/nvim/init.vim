@@ -60,7 +60,7 @@ autocmd bufenter * if exists(':NERDTree') && (winnr("$") == 1 && exists("b:NERDT
 " Show hidden files in NERDTree.
 let NERDTreeShowHidden = 1
 
-" Use C-p to open files with fzf
+" Use C-p to open files with fzf.
 nmap <silent> <C-p> :Files<CR>
 
 " PLUGIN: vim-airline
